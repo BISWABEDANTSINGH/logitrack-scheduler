@@ -11,6 +11,11 @@ let slots = [
   { id: 3, time: '01:00 PM - 03:00 PM', period: 'afternoon', capacity: 4, booked: 1, isEco: true, surge: 1.0 },
 ];
 
+// --- HEALTH CHECK ENDPOINT (For UptimeRobot) ---
+app.get('/api/health', (req, res) => {
+  res.status(200).json({ status: 'active', message: 'Server is awake' });
+});
+
 // --- AUTHENTICATION ENDPOINT ---
 // In a real app, this uses bcrypt and a real database. We are simulating it for the interview.
 app.post('/api/login', (req, res) => {
@@ -68,5 +73,6 @@ app.post('/api/admin/slots', (req, res) => {
   res.json({ success: true, slot: newSlot });
 });
 
-const PORT = 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
+// Render dynamic port configuration
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
